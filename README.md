@@ -1,6 +1,8 @@
 # Catalyst IDE — AI Developer Workspace
 
-**Portfolio scope:** Prototype source; public code execution requires isolation and security testing.
+A browser-based development workspace with a code editor, task tracking, development activity views and assisted coding experiments.
+
+**Current status:** Prototype source; public code execution requires isolation and security testing.
 
 [Project directory](https://hasnainchavhan.github.io/#projects) · [Deployment and verification map](https://github.com/HasnainChavhan/HasnainChavhan.github.io/blob/main/docs/DEPLOYMENT_STATUS.md)
 
