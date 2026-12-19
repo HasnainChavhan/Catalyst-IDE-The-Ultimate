@@ -10,6 +10,7 @@ import { storageManager, STORAGE_KEYS } from '../utils/storage';
 import { createAgentLog, AGENT_TYPES } from '../utils/agents';
 import { Play, Save, FileText, GitCommit, Bug, Clock, Terminal, Eye, Settings, Maximize2, Minimize2 } from 'lucide-react';
 import { agentManager } from '../utils/aiAgents';
+import { analyzeSource } from '../utils/analyzeSource';
 
 function CodeIDE() {
   const [code, setCode] = useState('// Welcome to Catalyst IDE\n// Start coding and your activity will be automatically tracked\n\nfunction helloWorld() {\n  console.log("Hello, Catalyst IDE!");\n}\n\nhelloWorld();');
@@ -92,68 +93,7 @@ function CodeIDE() {
     }
   };
 
-  const updatePreview = (codeValue) => {
-    if (language === 'html') {
-      setPreviewContent(codeValue);
-    } else if (language === 'javascript') {
-      // Create a simple HTML wrapper for JS
-      setPreviewContent(`
-        <!DOCTYPE html>
-        <html>
-        <head>
-          <title>Preview</title>
-          <style>
-            body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
-            .output { background: white; padding: 15px; border-radius: 8px; margin: 10px 0; }
-            .console { background: #1e1e1e; color: #00ff00; padding: 10px; border-radius: 4px; font-family: monospace; }
-          </style>
-        </head>
-        <body>
-          <div class="output">
-            <h3>JavaScript Output</h3>
-            <div id="output"></div>
-            <div class="console" id="console"></div>
-          </div>
-          <script>
-            // Override console.log to display in preview
-            const originalLog = console.log;
-            const consoleDiv = document.getElementById('console');
-            console.log = function(...args) {
-              originalLog.apply(console, args);
-              consoleDiv.innerHTML += args.join(' ') + '\\n';
-            };
-            
-            try {
-              ${codeValue}
-            } catch (error) {
-              document.getElementById('output').innerHTML = '<div style="color: red;">Error: ' + error.message + '</div>';
-            }
-          </script>
-        </body>
-        </html>
-      `);
-    } else if (language === 'css') {
-      setPreviewContent(`
-        <!DOCTYPE html>
-        <html>
-        <head>
-          <title>CSS Preview</title>
-          <style>
-            ${codeValue}
-          </style>
-        </head>
-        <body>
-          <div class="preview-container">
-            <h1>CSS Preview</h1>
-            <p>This is a sample paragraph to show your CSS styles.</p>
-            <button>Sample Button</button>
-            <div class="box">Sample Box</div>
-          </div>
-        </body>
-        </html>
-      `);
-    }
-  };
+  const updatePreview = () => { setPreviewContent(''); };
 
   const executeTerminalCommand = (command) => {
     addToTerminal('command', `$ ${command}`);
@@ -195,18 +135,10 @@ function CodeIDE() {
       return;
     }
 
-    // Simulate some JavaScript execution
     if (cmd.startsWith('node ') || cmd.includes('.js')) {
-      addToTerminal('info', 'Executing JavaScript...');
-      try {
-        eval(code);
-        addToTerminal('success', 'Code executed successfully');
-      } catch (error) {
-        addToTerminal('error', `Error: ${error.message}`);
-      }
+      runCode();
       return;
     }
-
     addToTerminal('error', `Command not found: ${command}`);
   };
 
@@ -299,42 +231,8 @@ function CodeIDE() {
   };
 
   const runCode = () => {
-    addToTerminal('info', `Running ${fileName}...`);
-    logActivity('code_run', `Executed ${fileName}`, {
-      language,
-      linesOfCode: code.split('\n').length
-    });
-
-    try {
-      if (language === 'javascript') {
-        // Capture console.log output
-        const originalLog = console.log;
-        const outputs = [];
-
-        console.log = (...args) => {
-          outputs.push(args.join(' '));
-          originalLog(...args);
-        };
-
-        eval(code);
-
-        console.log = originalLog;
-
-        if (outputs.length > 0) {
-          addToTerminal('success', 'Output:');
-          outputs.forEach(output => addToTerminal('info', output));
-        } else {
-          addToTerminal('success', 'Code executed successfully (no output)');
-        }
-      } else {
-        addToTerminal('info', `${language} execution simulation completed`);
-      }
-    } catch (error) {
-      addToTerminal('error', `Runtime error: ${error.message}`);
-      logActivity('runtime_error', `Runtime error in ${fileName}`, {
-        error: error.message
-      });
-    }
+    const result = analyzeSource(code, language);
+    addToTerminal(result.ok ? 'info' : 'error', result.message);
   };
 
   return (
@@ -375,7 +273,7 @@ function CodeIDE() {
               className="flex items-center gap-2 px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg text-sm transition-colors shadow-lg"
             >
               <Play size={16} />
-              Run
+              Analyze
             </button>
             <button
               onClick={saveCode}
@@ -456,7 +354,7 @@ function CodeIDE() {
         {showPreview && (
           <div className="w-1/2 border-l border-gray-200 bg-white">
             <div className="bg-gray-100 px-4 py-2 border-b border-gray-200">
-              <h3 className="text-sm font-medium text-gray-700">Live Preview</h3>
+              <h3 className="text-sm font-medium text-gray-700">Preview disabled in legacy editor</h3>
             </div>
             <div className="h-full">
               {language === 'html' || language === 'javascript' || language === 'css' ? (
@@ -464,7 +362,7 @@ function CodeIDE() {
                   srcDoc={previewContent}
                   className="w-full h-full border-0"
                   title="Code Preview"
-                  sandbox="allow-scripts"
+                  sandbox=""
                 />
               ) : (
                 <div className="p-4 text-gray-500 text-center">
