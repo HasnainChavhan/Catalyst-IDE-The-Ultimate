@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "react": "^18.2.0",
@@ -22,9 +23,10 @@
     "autoprefixer": "^10.4.14",
     "postcss": "^8.4.24",
     "tailwindcss": "^3.3.2",
-    "vite": "^4.3.9"
+    "vite": "^4.3.9",
+    "@babel/parser": "7.27.5"
   },
-  "description": "Catalyst IDE - A smart, AI-powered development companion with real-time tracking and intelligent agents",
+  "description": "Catalyst IDE — local developer workspace with non-executing code analysis, notes and tasks",
   "main": "postcss.config.js",
   "keywords": [
     "ide",

@@ -6,6 +6,7 @@
 
 import React, { useState } from 'react';
 import Editor from '@monaco-editor/react';
+import { analyzeSource } from '../utils/analyzeSource';
 import { Copy, Download, Play, Save } from 'lucide-react';
 
 function AgentCodeEditor({ code, language = 'javascript', onSave, onRun }) {
@@ -29,16 +30,8 @@ function AgentCodeEditor({ code, language = 'javascript', onSave, onRun }) {
   };
 
   const handleRunCode = () => {
-    if (onRun) {
-      onRun(editorCode);
-    } else if (language === 'javascript') {
-      try {
-        console.log('Running agent-generated code:');
-        eval(editorCode);
-      } catch (error) {
-        console.error('Code execution error:', error);
-      }
-    }
+    const result = analyzeSource(editorCode, language);
+    alert(result.message);
   };
 
   const handleSaveCode = () => {
@@ -77,7 +70,7 @@ function AgentCodeEditor({ code, language = 'javascript', onSave, onRun }) {
           <button
             onClick={handleRunCode}
             className="p-1 text-green-600 hover:text-green-700"
-            title="Run Code"
+            title="Analyze Code"
           >
             <Play size={16} />
           </button>
