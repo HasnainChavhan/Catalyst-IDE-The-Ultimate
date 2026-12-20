@@ -4,7 +4,7 @@ A local developer workspace for editing and importing source files, parsing Java
 
 **Live demonstration:** [Catalyst IDE](https://catalyst-ide.onrender.com/).
 
-[CI build and automated tests](https://github.com/HasnainChavhan/Catalyst-IDE-The-Ultimate/actions/runs/50529232700). Browser testing verified valid syntax and error diagnostics. The initial dependency audit reported vulnerabilities; upgrade and re-audit before treating this as production-ready.
+[CI build and automated tests](https://github.com/HasnainChavhan/catalyst-ide/actions/runs/50529232700). Browser testing verified valid syntax and error diagnostics. The initial dependency audit reported vulnerabilities; upgrade and re-audit before treating this as production-ready.
 
 ## Run locally
 
