@@ -24,7 +24,7 @@ export default function Workspace(){
  function keyboard(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();analyze()}}
  const name=fileName.trim()||('source.'+ext[language]);
  return <div className="workspace" onKeyDown={keyboard}>
-  <header className="catalyst-header"><div className="brand"><span className="mark">C</span><div><strong>Catalyst IDE</strong><small>Developer workspace</small></div></div><nav><a href="https://github.com/HasnainChavhan/Catalyst-IDE-The-Ultimate">Source</a><a href="https://hasnainchavhan.github.io/">Portfolio</a></nav></header>
+  <header className="catalyst-header"><div className="brand"><span className="mark">C</span><div><strong>Catalyst IDE</strong><small>Developer workspace</small></div></div><nav><a href="https://github.com/HasnainChavhan/catalyst-ide">Source</a><a href="https://hasnainchavhan.github.io/">Portfolio</a></nav></header>
   <main className="workspace-main">
   <section className="intro"><div><h1>Work with source code</h1><p>Inspect syntax, organize tasks and export files. All work stays in this browser; source is never executed.</p></div><span className="status" role="status">{status}</span></section>
   <div className="layout"><section className="editor-card"><div className="card-head"><div><h2>Source editor</h2><p>JavaScript, TypeScript, JSON or plain text</p></div><button className="secondary" onClick={()=>input.current?.click()}>Import file</button><input type="file" ref={input} accept=".js,.jsx,.ts,.tsx,.json,.txt,.py,.html,.css" hidden onChange={importCode}/></div>
