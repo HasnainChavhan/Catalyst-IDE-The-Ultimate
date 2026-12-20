@@ -2,6 +2,10 @@
 
 A local developer workspace for editing and importing source files, parsing JavaScript/TypeScript/JSON, tracking development tasks and exporting work. It uses real static syntax parsing via Babel and never evaluates or executes pasted code.
 
+**Live demonstration:** [Catalyst IDE](https://catalyst-ide.onrender.com/).
+
+[CI build and automated tests](https://github.com/HasnainChavhan/Catalyst-IDE-The-Ultimate/actions/runs/50529232700). Browser testing verified valid syntax and error diagnostics. The initial dependency audit reported vulnerabilities; upgrade and re-audit before treating this as production-ready.
+
 ## Run locally
 
 ```bash
