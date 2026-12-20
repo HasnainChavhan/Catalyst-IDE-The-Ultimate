@@ -4,12 +4,19 @@ A local developer workspace for editing and importing source files, parsing Java
 
 **Live demonstration:** [Catalyst IDE](https://catalyst-ide.onrender.com/).
 
-[CI build and automated tests](https://github.com/HasnainChavhan/catalyst-ide/actions/runs/50529232700). Browser testing verified valid syntax and error diagnostics. The initial dependency audit reported vulnerabilities; upgrade and re-audit before treating this as production-ready.
+[CI build and automated tests](https://github.com/HasnainChavhan/catalyst-ide/actions/runs/50529232700). Browser testing verified valid syntax and error diagnostics. The [current workflow](https://github.com/HasnainChavhan/catalyst-ide/actions) checks the locked dependency tree, parser, backup validation and production build.
+
+## Restore a session
+
+Use **Export workspace** to save the current filename, source, language and task list. Choose **Restore workspace**, select the JSON export and confirm replacement. Invalid or oversized backups are rejected before any changes. A plain source import keeps the existing tasks.
 
 ## Run locally
 
+Use Node 22.12 or later.
+
 ```bash
-npm ci
+npm ci --ignore-scripts
+npm audit --audit-level=high
 npm test
 npm run dev
 npm run build
@@ -26,7 +33,7 @@ flowchart LR
     S --> X[File and workspace export]
 ```
 
-The frontend is a client-side React/Vite application. Its public runtime does not connect to remote models, execute shells, send messages, or use the previous Firebase prototype. The previous development companion components remain in the repository as historical implementation; they are not loaded by the public entrypoint. Direct user-code evaluation was removed from those editors.
+The frontend is a client-side React/Vite application. Its public runtime does not connect to remote models, execute shells, send messages, or use the previous Firebase prototype. Historical companion components are excluded from the application and their optional packages are no longer installed. Direct user-code evaluation was removed from those editors.
 
 ## Verification
 
